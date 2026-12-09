@@ -205,7 +205,8 @@
         }
         .plate-info-row:last-child { border-bottom: none; }
         .plate-info-row .lbl { color: var(--text-muted); font-weight: 600; }
-        .plate-info-row .val { font-weight: 700; }
+        .plate-info-row .val { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+        .plate-info-row .val a { color: inherit; }
 
         /* ================= ABOUT / ACCESS CORE LOGO ================= */
         .ac-logo-container {
@@ -696,6 +697,14 @@
                         <div class="form-group">
                             <label for="input-add-mensual">Placa</label>
                             <input type="text" id="input-add-mensual" placeholder="ABC123" autocapitalize="characters" style="text-transform: uppercase;" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-propietario-mensual">Nombre del propietario</label>
+                            <input type="text" id="input-propietario-mensual" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-celular-mensual">Celular</label>
+                            <input type="tel" id="input-celular-mensual" placeholder="300 123 4567" required>
                         </div>
                         <div class="form-group">
                             <label for="input-inicio-contrato">Inicio de contrato</label>
@@ -1395,6 +1404,8 @@
                 let html = '';
                 html += `<div class="plate-info-row"><span class="lbl">Tipo:</span><span class="val">👥 Cliente Mensual</span></div>`;
                 html += `<div class="plate-info-row"><span class="lbl">Estado:</span><span class="val">${mensual.dentro ? '🟢 DENTRO' : '🔴 FUERA'}</span></div>`;
+                html += '<div class="plate-info-row"><span class="lbl">Propietario:</span><span class="val" id="placa-propietario"></span></div>';
+                html += '<div class="plate-info-row"><span class="lbl">Celular:</span><span class="val" id="placa-celular"></span></div>';
                 html += `<div class="plate-info-row"><span class="lbl">Inicio de contrato:</span><span class="val">${formatearInicioContrato(mensual.inicioContrato)}</span></div>`;
                 html += `<div class="plate-info-row"><span class="lbl">Día de corte:</span><span class="val">${mensual.diaCorte} de cada mes</span></div>`;
                 const hoy = new Date(); hoy.setHours(0,0,0,0);
@@ -1403,7 +1414,18 @@
                 const dias = Math.ceil(Math.abs(pago - hoy) / 86400000);
                 html += `<div class="plate-info-row"><span class="lbl">Próximo pago:</span><span class="val">Faltan ${dias} día${dias !== 1 ? 's' : ''}</span></div>`;
                 infoBlock.innerHTML = html;
-                
+                infoBlock.querySelector('#placa-propietario').textContent = mensual.propietario || 'Sin registrar';
+                const contacto = infoBlock.querySelector('#placa-celular');
+                const numero = (mensual.celular || '').replace(/[\s()-]/g, '');
+                if (/^\+?[0-9]{7,15}$/.test(numero)) {
+                    const enlace = document.createElement('a');
+                    enlace.href = 'tel:' + numero;
+                    enlace.textContent = mensual.celular;
+                    contacto.appendChild(enlace);
+                } else {
+                    contacto.textContent = mensual.celular || 'Sin registrar';
+                }
+
                 btnAction.innerText = mensual.dentro ? 'Marcar como Salida' : 'Marcar como Entrada';
                 btnAction.style.display = '';
                 btnAction.onclick = () => {
@@ -2078,6 +2100,8 @@
 
         const formMensual = document.getElementById('form-mensual');
         const placaMensual = document.getElementById('input-add-mensual');
+        const propietarioMensual = document.getElementById('input-propietario-mensual');
+        const celularMensual = document.getElementById('input-celular-mensual');
         const inicioContrato = document.getElementById('input-inicio-contrato');
         const diaCorteMensual = document.getElementById('input-dia-corte');
         const cancelarEdicionMensual = document.getElementById('btn-cancelar-edicion-mensual');
@@ -2091,6 +2115,10 @@
             mensualEnEdicion = cliente;
             placaMensual.value = cliente?.placa || '';
             placaMensual.readOnly = Boolean(cliente);
+            propietarioMensual.value = cliente?.propietario || '';
+            celularMensual.value = cliente?.celular || '';
+            propietarioMensual.required = !cliente || Boolean(cliente.propietario);
+            celularMensual.required = !cliente || Boolean(cliente.celular);
             inicioContrato.value = cliente?.inicioContrato || '';
             diaCorteMensual.value = cliente?.diaCorte || '';
             document.getElementById('titulo-form-mensual').textContent = cliente ? 'Editar contrato mensual' : 'Agregar cliente mensual';
@@ -2128,7 +2156,18 @@
             if (!mensualEnEdicion && appState.settings.mensuales.some(m => m.placa === placa)) {
                 return mostrarAlerta('La placa ya está registrada como mensual.', 'error');
             }
-            const contrato = { inicioContrato: inicioContrato.value, diaCorte: diaCorteMensual.valueAsNumber };
+            const propietario = propietarioMensual.value.trim();
+            const celular = celularMensual.value.trim();
+            if (propietarioMensual.required && !propietario) return mostrarAlerta('Ingrese el nombre del propietario.', 'error');
+            if ((celularMensual.required || celular) && !/^\+?[0-9]{7,15}$/.test(celular.replace(/[\s()-]/g, ''))) {
+                return mostrarAlerta('Ingrese un número de celular válido.', 'error');
+            }
+            const contrato = {
+                propietario,
+                celular,
+                inicioContrato: inicioContrato.value,
+                diaCorte: diaCorteMensual.valueAsNumber
+            };
             if (mensualEnEdicion) Object.assign(mensualEnEdicion, contrato);
             else appState.settings.mensuales.push({ placa, dentro: false, ...contrato });
             guardarDatos();
