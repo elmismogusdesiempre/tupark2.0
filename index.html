@@ -157,20 +157,15 @@
             position: relative;
             width: min(100%, 19rem);
             padding: 0.6rem;
-            border: 2px solid var(--plate-ink);
         }
-        .colombian-plate::before, .colombian-plate::after,
-        .plate-field::before, .plate-field::after {
+        .colombian-plate::before,
+        .plate-field::before {
             content: "";
             position: absolute;
-            top: 0.5rem;
-            width: 0.85rem;
-            height: 0.16rem;
-            background: var(--plate-ink);
+            inset: 0.45rem;
+            border: 2px solid #171717;
             pointer-events: none;
         }
-        .colombian-plate::before, .plate-field::before { left: 0.75rem; }
-        .colombian-plate::after, .plate-field::after { right: 0.75rem; }
         .plate-inner { padding: 0.7rem 0.3rem 0.2rem; }
         .plate-number {
             font-family: var(--plate-font);
