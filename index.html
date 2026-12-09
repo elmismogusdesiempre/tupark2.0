@@ -43,20 +43,20 @@
         .container { max-width: 1100px; margin: 0 auto; }
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--border); }
         .brand { display: flex; align-items: center; gap: 0.6rem; }
-        .brand img { max-height: 3.5rem; border-radius: 5px; object-fit: contain; }
+        .brand img { max-height: 3.5rem; border-radius: 0; object-fit: contain; }
         .brand-emojis { display: flex; gap: 0.15rem; align-items: center; }
         h1 { font-size: 1.5rem; }
-        .header-buttons button { background: none; border: 1px solid var(--border); color: var(--text-main); padding: 0.5rem 0.8rem; border-radius: 5px; cursor: pointer; margin-left: 0.6rem; font-weight: bold; font-size: 0.9rem; }
-        .card { background: var(--bg-card); border-radius: 8px; padding: 1.25rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 1.25rem; border: 1px solid var(--border); }
+        .header-buttons button { background: none; border: 1px solid var(--border); color: var(--text-main); padding: 0.5rem 0.8rem; border-radius: 0; cursor: pointer; margin-left: 0.6rem; font-weight: bold; font-size: 0.9rem; }
+        .card { background: var(--bg-card); padding: 1.25rem; margin-bottom: 1rem; }
         .form-group { margin-bottom: 0.9rem; }
         label { display: block; margin-bottom: 0.3rem; font-weight: bold; font-size: 0.9rem; }
-        input[type="text"], input[type="number"], input[type="time"], input[type="file"], input[type="password"], input[type="tel"], select, textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 5px; background: var(--bg-body); color: var(--text-main); font-size: 1rem; font-family: inherit; }
+        input[type="text"], input[type="number"], input[type="time"], input[type="date"], input[type="file"], input[type="password"], input[type="tel"], select, textarea { width: 100%; padding: 0.6rem; border: 0; border-radius: 0; background: var(--field-bg); color: var(--text-main); font-size: 1rem; font-family: inherit; }
         textarea { resize: vertical; min-height: 4rem; }
         .input-group { display: flex; gap: 0.6rem; }
-        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.6rem; background: var(--bg-body); border-radius: 5px; border: 1px dashed var(--primary); }
+        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.6rem; background: var(--bg-body); border-radius: 0;  }
         .checkbox-group input { width: 1.2rem; height: 1.2rem; cursor: pointer; }
         .checkbox-group label { margin: 0; cursor: pointer; }
-        .btn { padding: 0.6rem 1.25rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; color: white; text-align: center; }
+        .btn { padding: 0.6rem 1.25rem; border: none; border-radius: 0; cursor: pointer; font-weight: bold; font-size: 1rem; color: white; text-align: center; }
         .btn-primary { background-color: var(--primary); } .btn-primary:hover { background-color: var(--primary-hover); }
         .btn-danger { background-color: var(--danger); } .btn-danger:hover { background-color: var(--danger-hover); }
         .btn-success { background-color: var(--success); } .btn-success:hover { background-color: var(--success-hover); }
@@ -64,42 +64,42 @@
         .btn-warning { background-color: var(--warning); color: #000; }
         .btn-block { width: 100%; margin-top: 0.6rem; }
         .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
-        .badge { padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; color: white; display: inline-block; text-align: center; min-width: 5rem; }
+        .badge { padding: 0.3rem 0.75rem; border-radius: 0; font-size: 0.85rem; font-weight: bold; color: white; display: inline-block; text-align: center; min-width: 5rem; }
         .bg-success { background-color: var(--success); } .bg-danger { background-color: var(--danger); } .bg-warning { background-color: var(--warning); color: #000; }
         .tags-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
-        .tag { background: var(--bg-body); border: 1px solid var(--border); color: var(--text-main); padding: 0.3rem 0.6rem; border-radius: 15px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+        .tag { background: var(--bg-body); border: 1px solid var(--border); color: var(--text-main); padding: 0.3rem 0.6rem; border-radius: 0; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
         .tag span { cursor: pointer; font-weight: bold; color: var(--danger); }
         .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.6rem; }
-        .search-box { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-body); color: var(--text-main); width: 15rem; font-size: 0.95rem;}
+        .search-box { padding: 0.5rem 0.75rem; border: 0; border-radius: 0; background: var(--field-bg); color: var(--text-main); width: 15rem; font-size: 0.95rem;}
         table { width: 100%; border-collapse: collapse; margin-top: 0.9rem; font-size: 0.95rem; }
         th, td { padding: 0.6rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
         th { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;}
         .tabs-container { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border); margin-bottom: 1rem; flex-wrap: wrap; gap: 0.6rem; }
         .tabs { display: flex; gap: 0.6rem; padding-bottom: 0.6rem; flex-wrap: wrap;}
-        .tab-btn { background: var(--bg-body); border: 1px solid var(--border); padding: 0.5rem 0.9rem; border-radius: 5px; cursor: pointer; font-weight: bold; color: var(--text-main); font-size: 0.95rem;}
+        .tab-btn { background: var(--bg-body); border: 1px solid var(--border); padding: 0.5rem 0.9rem; border-radius: 0; cursor: pointer; font-weight: bold; color: var(--text-main); font-size: 0.95rem;}
         .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
         .tabs-actions { display: flex; gap: 0.6rem; padding-bottom: 0.6rem; }
         .subtabs { display: flex; gap: 0.4rem; margin-bottom: 1.2rem; flex-wrap: wrap; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border); }
-        .subtab-btn { background: transparent; border: none; padding: 0.5rem 0.9rem; border-radius: 5px; cursor: pointer; font-weight: bold; color: var(--text-muted); font-size: 0.9rem; }
+        .subtab-btn { background: transparent; border: none; padding: 0.5rem 0.9rem; border-radius: 0; cursor: pointer; font-weight: bold; color: var(--text-muted); font-size: 0.9rem; }
         .subtab-btn:hover { background: var(--bg-body); color: var(--text-main); }
         .subtab-btn.active { background: var(--primary); color: white; }
         .emoji-picker { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem; }
-        .emoji-option { font-size: 1.8rem; padding: 0.3rem; border-radius: 8px; cursor: pointer; border: 2px solid transparent; line-height: 1; display: inline-block; }
+        .emoji-option { font-size: 1.8rem; padding: 0.3rem; border-radius: 0; cursor: pointer; border: 2px solid transparent; line-height: 1; display: inline-block; }
         .emoji-option:hover { background: var(--bg-body); }
         .emoji-option.selected { border-color: var(--primary); background: var(--bg-body); transform: scale(1.05); }
         .emoji-option.flip { transform: scaleX(-1); }
         .emoji-option.flip.selected { transform: scaleX(-1) scale(1.05); }
         .color-picker { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
-        .color-option { width: 3.5rem; height: 3.5rem; border-radius: 50%; cursor: pointer; border: 3px solid transparent; display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem; position: relative; }
+        .color-option { width: 3.5rem; height: 3.5rem; border-radius: 0; cursor: pointer; border: 3px solid transparent; display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem; position: relative; }
         .color-option.selected { border-color: var(--text-main); transform: scale(1.1); box-shadow: 0 0 15px rgba(0,0,0,0.3); }
         .color-option small { position: absolute; bottom: -1.4rem; left: 50%; transform: translateX(-50%); font-size: 0.7rem; color: var(--text-main); white-space: nowrap; font-weight: bold; }
         .payment-methods { display: flex; gap: 0.5rem; }
-        .payment-btn { flex: 1; padding: 0.7rem; border: 2px solid var(--border); background: var(--bg-body); color: var(--text-main); border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.95rem; }
+        .payment-btn { flex: 1; padding: 0.7rem; border: 2px solid var(--border); background: var(--bg-body); color: var(--text-main); border-radius: 0; cursor: pointer; font-weight: bold; font-size: 0.95rem; }
         .payment-btn.active { border-color: var(--success); background: var(--success); color: white; }
         .hidden { display: none !important; }
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; overflow-y: auto; padding: 1rem; }
-        .modal-content { background: var(--bg-card); padding: 1.25rem; border-radius: 8px; width: 90%; max-width: 28rem; box-shadow: 0 10px 25px rgba(0,0,0,0.3); max-height: 95vh; overflow-y: auto;}
-        .ticket-wrapper { display: flex; justify-content: center; background: #e0e0e0; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .modal-content { background: var(--bg-card); padding: 1.25rem; border-radius: 0; width: 90%; max-width: 28rem; box-shadow: 0 10px 25px rgba(0,0,0,0.3); max-height: 95vh; overflow-y: auto;}
+        .ticket-wrapper { display: flex; justify-content: center; background: #e0e0e0; padding: 15px; border-radius: 0; margin-bottom: 15px; }
         .ticket { background: #ffffff; color: #000000; width: 280px; padding: 15px; font-family: 'Courier New', Courier, monospace; font-size: 12px; line-height: 1.3; border: 1px dashed #999; }
         [data-theme="dark"] .ticket-wrapper { background: #111; }
         .ticket-header { text-align: center; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; }
@@ -125,58 +125,69 @@
         #custom-alert .modal-content { text-align: center; max-width: 18rem; }
         #alert-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
         #alert-message { font-size: 1.1rem; margin-bottom: 0.9rem; white-space: pre-line; }
-        .qr-preview { margin-top: 0.6rem; padding: 0.6rem; background: var(--bg-body); border: 1px dashed var(--border); border-radius: 5px; text-align: center; }
+        .qr-preview { margin-top: 0.6rem; padding: 0.6rem; background: var(--bg-body); border: 1px dashed var(--border); border-radius: 0; text-align: center; }
         .qr-preview img { max-width: 120px; max-height: 120px; display: inline-block; }
-        .convenio-item { background: var(--bg-body); padding: 0.9rem; border-radius: 5px; border: 1px solid var(--border); margin-bottom: 0.6rem; }
+        .convenio-item { background: var(--bg-body); padding: 0.9rem; border-radius: 0; border: 1px solid var(--border); margin-bottom: 0.6rem; }
 
         /* ================= PLACA CLICKABLE + MODAL PLACA ================= */
-        .placa-clickable { cursor: pointer; text-decoration: underline dotted; transition: color 0.2s; }
-        .placa-clickable:hover { color: var(--primary); }
+        .placa-clickable, .colombian-plate, .plate-field {
+            --plate-font: "Arial Black", system-ui, sans-serif;
+            --plate-yellow: #ffd445;
+            --plate-ink: #201a0c;
+            background: var(--plate-yellow);
+            color: var(--plate-ink);
+        }
+        .placa-clickable {
+            display: inline-block;
+            padding: 0.25rem 0.55rem;
+            border: 0;
+            cursor: pointer;
+            font-family: var(--plate-font);
+            font-size: 0.9rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.055em;
+            white-space: nowrap;
+        }
+        .placa-clickable:hover { background: #ffbe24; }
 
         #modal-placa .modal-content { max-width: 26rem; text-align: center; }
-        .plate-visual-wrap {
-            display: flex;
-            justify-content: center;
-            margin: 0.8rem 0 1.2rem;
-        }
+        .plate-visual-wrap { display: flex; justify-content: center; margin: 0.8rem 0 1.2rem; }
         .colombian-plate {
-            background: linear-gradient(180deg, #FFDD00 0%, #F5C500 50%, #E5B800 100%);
-            border: 4px solid #1A1A1A;
-            border-radius: 14px;
-            padding: 10px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.35), inset 0 -4px 8px rgba(0,0,0,0.12), inset 0 2px 4px rgba(255,255,255,0.4);
             position: relative;
-            display: inline-block;
-            min-width: 260px;
+            width: min(100%, 19rem);
+            padding: 0.6rem;
         }
-        .colombian-plate::before {
-            content: '';
+        .colombian-plate::before,
+        .plate-field::before {
+            content: "";
             position: absolute;
-            top: 5px; left: 5px; right: 5px; bottom: 5px;
-            border: 2.5px solid #1A1A1A;
-            border-radius: 10px;
+            inset: 0.45rem;
+            border: 2px solid #171717;
             pointer-events: none;
         }
-        .plate-inner {
-            padding: 12px 24px;
-            position: relative;
-            z-index: 1;
-        }
+        .plate-inner { padding: 0.7rem 0.3rem 0.2rem; }
         .plate-number {
-            font-family: 'Arial Black', 'Impact', 'Helvetica Neue', sans-serif;
-            font-size: clamp(2rem, 8vw, 2.8rem);
+            font-family: var(--plate-font);
+            font-size: clamp(2rem, 10vw, 3.5rem);
             font-weight: 900;
-            color: #1A1A1A;
-            letter-spacing: 6px;
-            text-align: center;
+            letter-spacing: 0.1em;
             line-height: 1;
-            text-shadow: 0 1px 1px rgba(0,0,0,0.15);
-            margin: 0;
+            overflow-wrap: anywhere;
         }
+        .plate-country {
+            display: block;
+            color: var(--plate-ink);
+            font-size: 0.63rem;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-align: center;
+        }
+        .colombian-plate .plate-country { margin-top: 0.45rem; }
         .plate-info-block {
             text-align: left;
             background: var(--bg-body);
-            border-radius: 8px;
+            border-radius: 0;
             padding: 1rem;
             border: 1px solid var(--border);
         }
@@ -189,7 +200,8 @@
         }
         .plate-info-row:last-child { border-bottom: none; }
         .plate-info-row .lbl { color: var(--text-muted); font-weight: 600; }
-        .plate-info-row .val { font-weight: 700; }
+        .plate-info-row .val { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+        .plate-info-row .val a { color: inherit; }
 
         /* ================= ABOUT / ACCESS CORE LOGO ================= */
         .ac-logo-container {
@@ -247,7 +259,7 @@
         }
         [data-theme="dark"] #login-screen { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
         .login-card {
-            background: var(--bg-card); border-radius: 16px; padding: 2rem 1.5rem;
+            background: var(--bg-card); border-radius: 0; padding: 2rem 1.5rem;
             width: 100%; max-width: 24rem; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             text-align: center; animation: loginFadeIn 0.4s ease-out;
         }
@@ -258,21 +270,20 @@
         .login-card p.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
         .login-form-group { text-align: left; margin-bottom: 0.9rem; }
         .login-form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text-main); }
-        .login-form-group input { width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg-body); color: var(--text-main); font-size: 16px; transition: border-color 0.2s; }
-        .login-form-group input:focus { outline: none; border-color: var(--primary); }
-        .login-btn { width: 100%; padding: 0.9rem 1rem; border: none; border-radius: 10px; background: var(--primary); color: white; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.1s; }
+        .login-form-group input { width: 100%; padding: 0.8rem 1rem; border: 0; border-radius: 0; background: var(--field-bg); color: var(--text-main); font-size: 16px; transition: border-color 0.2s; }
+        .login-btn { width: 100%; padding: 0.9rem 1rem; border: none; border-radius: 0; background: var(--primary); color: white; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.1s; }
         .login-btn:hover { background: var(--primary-hover); }
         .login-btn:active { transform: scale(0.98); }
-        .login-error { background: rgba(220, 53, 69, 0.1); color: var(--danger); padding: 0.6rem; border-radius: 8px; font-size: 0.85rem; margin-top: 0.8rem; font-weight: 600; border: 1px solid rgba(220, 53, 69, 0.2); }
+        .login-error { background: rgba(220, 53, 69, 0.1); color: var(--danger); padding: 0.6rem; border-radius: 0; font-size: 0.85rem; margin-top: 0.8rem; font-weight: 600; border: 1px solid rgba(220, 53, 69, 0.2); }
         .login-hint { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
         .login-hint strong { color: var(--primary); }
-        .login-hint code { background: var(--bg-body); padding: 0.1rem 0.4rem; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--text-main); }
-        .login-theme-btn { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.3rem; padding: 0.5rem 0.7rem; border-radius: 10px; cursor: pointer; backdrop-filter: blur(10px); }
+        .login-hint code { background: var(--bg-body); padding: 0.1rem 0.4rem; border-radius: 0; font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--text-main); }
+        .login-theme-btn { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.3rem; padding: 0.5rem 0.7rem; border-radius: 0; cursor: pointer; backdrop-filter: blur(10px); }
 
         /* ================= MOBILE ================= */
         .mobile-app-bar { display: none; }
         .mobile-bottom-nav { display: none; }
-        .mobile-first-toggle-card { background: var(--bg-body); padding: 1rem; border-radius: 8px; border: 2px solid var(--primary); margin-top: 1rem; }
+        .mobile-first-toggle-card { background: var(--bg-body); padding: 1rem; border-radius: 0; border: 2px solid var(--primary); margin-top: 1rem; }
 
         html.mobile-first { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         html.mobile-first body { padding: 0 !important; margin: 0 !important; overflow: hidden; height: 100vh; height: 100dvh; }
@@ -287,7 +298,7 @@
         .mobile-app-bar .mobile-emojis { display: flex; gap: 0.1rem; font-size: 1.3rem; }
         .mobile-app-bar .mobile-emojis span.flip { transform: scaleX(-1); }
         .mobile-app-bar #mobile-app-name { font-size: 1.05rem; font-weight: 700; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .mobile-app-bar .mobile-bar-btn { background: none; border: none; color: var(--text-main); font-size: 1.3rem; padding: 0.4rem; cursor: pointer; border-radius: 8px; line-height: 1; min-width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; }
+        .mobile-app-bar .mobile-bar-btn { background: none; border: none; color: var(--text-main); font-size: 1.3rem; padding: 0.4rem; cursor: pointer; border-radius: 0; line-height: 1; min-width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; }
         .mobile-app-bar .mobile-bar-btn:active { background: var(--bg-body); }
         html.mobile-first .mobile-bottom-nav {
             display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
@@ -303,7 +314,7 @@
             padding-bottom: calc(4rem + env(safe-area-inset-bottom)) !important;
             height: 100vh; height: 100dvh; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
         }
-        html.mobile-first .card { border-radius: 0 !important; border: none !important; border-bottom: 1px solid var(--border) !important; box-shadow: none !important; margin: 0 !important; padding: 1rem !important; }
+        html.mobile-first .card { border-radius: 0 !important; border: none !important; box-shadow: none !important; margin: 0 !important; padding: 1rem !important; }
         html.mobile-first #view-settings { background: var(--bg-body) !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
         html.mobile-first .tabs-container { display: none !important; }
         html.mobile-first #btn-close-settings, html.mobile-first #btn-close-reports { display: none !important; }
@@ -313,26 +324,92 @@
         html.mobile-first .subtab-content { padding: 1rem; }
         html.mobile-first .modal-overlay { align-items: flex-end !important; padding: 0 !important; }
         html.mobile-first .modal-content {
-            border-radius: 20px 20px 0 0 !important; width: 100% !important; max-width: 100% !important;
+            width: 100% !important; max-width: 100% !important;
             max-height: 92vh !important; padding: 1rem !important; padding-top: 0.5rem !important;
             padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
             animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        html.mobile-first .modal-content::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--border); margin: 0.3rem auto 0.8rem; }
+        html.mobile-first .modal-content::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 0; background: var(--border); margin: 0.3rem auto 0.8rem; }
         html.mobile-first input, html.mobile-first select, html.mobile-first textarea { font-size: 16px !important; padding: 0.75rem !important; }
-        html.mobile-first .btn { padding: 0.75rem 1rem !important; border-radius: 10px !important; font-size: 1rem !important; }
+        html.mobile-first .btn { padding: 0.75rem 1rem !important; font-size: 1rem !important; }
         html.mobile-first .btn-sm { padding: 0.4rem 0.7rem !important; font-size: 0.85rem !important; }
         html.mobile-first table { font-size: 0.85rem; }
         html.mobile-first th, html.mobile-first td { padding: 0.5rem 0.4rem; }
-        html.mobile-first .ticket-wrapper { padding: 10px; background: #e0e0e0; border-radius: 8px; }
+        html.mobile-first .ticket-wrapper { padding: 10px; background: #e0e0e0; border-radius: 0; }
         html.mobile-first .ticket { width: 100%; max-width: 100%; }
         html.mobile-first .search-box { width: 100%; margin-top: 0.3rem; }
         html.mobile-first .form-group { margin-bottom: 1rem; }
         html.mobile-first h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
         html.mobile-first h4 { font-size: 1rem; }
-        html.mobile-first .colombian-plate { min-width: 220px; padding: 8px; }
-        html.mobile-first .plate-number { letter-spacing: 4px; padding: 0; }
+
+        :root {
+            --registration-bg: #f5e8c3;
+            --monthly-bg: #dbe7e4;
+            --field-bg: #e9edf0;
+            --header-bg: #192629;
+        }
+        [data-theme="dark"] {
+            --registration-bg: #392f1d;
+            --monthly-bg: #203b39;
+            --field-bg: #303b3e;
+            --header-bg: #101a1b;
+        }
+        header {
+            background: var(--header-bg);
+            color: #fff;
+            padding: 0.85rem 1rem;
+            border: 0;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .header-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .header-buttons button { background: #304246; color: #fff; border: 0; margin: 0; }
+        .header-buttons button:hover { background: #41575b; }
+        .registration-card { background: var(--registration-bg); }
+        .monthly-card { background: var(--monthly-bg); }
+        .monthly-form { background: var(--monthly-bg); padding: 1rem; margin-top: 0.9rem; }
+        .monthly-form h4 { margin-bottom: 0.75rem; }
+        .registration-form {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 0.8rem;
+        }
+        .plate-field { position: relative; padding: 0.75rem 0.4rem 0.55rem; }
+        #input-placa {
+            background: transparent;
+            color: var(--plate-ink);
+            min-height: 4.4rem;
+            padding: 0.4rem;
+            font: 900 clamp(1.75rem, 4.5vw, 3.5rem)/1.1 var(--plate-font);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.06em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        #input-placa::placeholder { color: #564716; opacity: 1; }
+        .registration-form select, #btn-procesar-placa { min-height: 2.85rem; }
+        .registration-form select { background: var(--bg-card); }
+        .subtabs, .tabs-container { border: 0; }
+        .tab-btn, .payment-btn { border: 0; }
+        input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+        html.mobile-first .registration-form { grid-template-columns: minmax(0, 1fr) auto; }
+        html.mobile-first .registration-form > :first-child { grid-column: 1 / -1; }
+        html.mobile-first #input-placa {
+            min-height: 4.8rem;
+            font-size: clamp(2.25rem, 11vw, 4rem) !important;
+            padding: 0.35rem !important;
+        }
+        @media (max-width: 640px) {
+            body { padding: 0.75rem; }
+            .mobile-first-toggle-card { display: none; }
+            .header-buttons button { padding-inline: 0.55rem; }
+            .table-header .search-box { width: min(100%, 15rem); }
+        }
 
         @media (display-mode: standalone) { html.mobile-first .container { padding-top: calc(3.5rem + env(safe-area-inset-top)) !important; } }
 
@@ -432,16 +509,19 @@
         </header>
 
         <div id="view-dashboard">
-            <div class="card">
+            <div class="card registration-card">
                 <h3>Registrar Entrada / Salida</h3>
                 <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.9rem;">Escriba la placa y seleccione el tipo de vehículo.</p>
-                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: flex-end;">
-                    <div style="flex: 1; min-width: 12rem;">
-                        <label>Placa</label>
-                        <input type="text" id="input-placa" placeholder="Ej: ABC123" style="text-transform: uppercase; font-size: 1.5rem; text-align: center;">
+                <div class="registration-form">
+                    <div>
+                        <label for="input-placa">Placa</label>
+                        <div class="plate-field">
+                            <input type="text" id="input-placa" placeholder="ABC123" autocapitalize="characters" spellcheck="false">
+                            <span class="plate-country" aria-hidden="true">COLOMBIA</span>
+                        </div>
                     </div>
-                    <div style="flex: 1; min-width: 9rem;">
-                        <label>Tipo</label>
+                    <div>
+                        <label for="select-tipo-vehiculo">Tipo</label>
                         <select id="select-tipo-vehiculo" style="font-size: 1.1rem; padding: 0.7rem;">
                             <option value="carro">🚗 Carro</option>
                             <option value="moto">🏍️ Moto</option>
@@ -469,8 +549,9 @@
                 </div>
             </div>
 
-            <div class="card" style="border: 1px solid var(--primary);">
+            <div class="card monthly-card">
                 <h3>Clientes Mensuales</h3>
+                <button type="button" class="btn btn-primary btn-block" id="btn-nuevo-mensual">+ Agregar cliente mensual</button>
                 <div style="overflow-x: auto;">
                     <table>
                         <thead><tr><th>Placa</th><th>Estado</th><th>Corte</th><th>Acción</th></tr></thead>
@@ -497,15 +578,15 @@
             <div id="content-config">
                 <div class="subtabs">
                     <button class="subtab-btn active" data-subtab="general">🏢 General</button>
+                    <button class="subtab-btn" data-subtab="mensuales">👥 Mensuales</button>
                     <button class="subtab-btn" data-subtab="tarifas">💵 Tarifas</button>
                     <button class="subtab-btn" data-subtab="convenios">🤝 Convenios</button>
-                    <button class="subtab-btn" data-subtab="mensuales">👥 Mensuales</button>
                     <button class="subtab-btn" data-subtab="ticket">🧾 Ticket</button>
                 </div>
 
                 <div id="subtab-general" class="subtab-content">
                     <h3>Configuración General</h3>
-                    <div style="background: var(--bg-body); padding: 0.9rem; border-radius: 5px; margin-top: 0.9rem; border: 1px solid var(--border);">
+                    <div style="background: var(--bg-body); padding: 0.9rem; margin-top: 0.9rem;">
                         <h4 style="margin-bottom: 0.6rem;">♿ Accesibilidad</h4>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label>Tamaño de la Letra</label>
@@ -516,7 +597,7 @@
                         <label>Logo de la Empresa (Imagen - Opcional)</label>
                         <input type="file" id="set-logo" accept="image/png, image/jpeg">
                     </div>
-                    <div style="background: var(--bg-body); padding: 0.9rem; border-radius: 5px; border: 1px dashed var(--primary);">
+                    <div style="background: var(--bg-body); padding: 0.9rem;">
                         <label>O usa Emojis (máx. 6)</label>
                         <div class="emoji-picker" id="emoji-picker"></div>
                     </div>
@@ -548,21 +629,21 @@
 
                 <div id="subtab-tarifas" class="subtab-content hidden">
                     <h3>Tarifas y Horarios</h3>
-                    <div style="background: var(--bg-body); padding: 0.9rem; border-radius: 5px; margin-top: 0.9rem;">
+                    <div style="background: var(--bg-body); padding: 0.9rem; margin-top: 0.9rem;">
                         <h5 style="margin-bottom: 0.6rem;">🚗 Carros</h5>
                         <div style="display: flex; gap: 0.9rem;">
                             <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Día</label><input type="number" id="set-precio-carro-dia" min="1"></div>
                             <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Noche</label><input type="number" id="set-precio-carro-noche" min="1"></div>
                         </div>
                     </div>
-                    <div style="background: var(--bg-body); padding: 0.9rem; border-radius: 5px; margin-top: 0.6rem;">
+                    <div style="background: var(--bg-body); padding: 0.9rem; margin-top: 0.6rem;">
                         <h5 style="margin-bottom: 0.6rem;">🏍️ Motos</h5>
                         <div style="display: flex; gap: 0.9rem;">
                             <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Día</label><input type="number" id="set-precio-moto-dia" min="1"></div>
                             <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Noche</label><input type="number" id="set-precio-moto-noche" min="1"></div>
                         </div>
                     </div>
-                    <div style="background: var(--bg-body); padding: 0.9rem; border-radius: 5px; margin-top: 0.6rem;">
+                    <div style="background: var(--bg-body); padding: 0.9rem; margin-top: 0.6rem;">
                         <h5 style="margin-bottom: 0.6rem;">🚲 Bicicletas</h5>
                         <div style="display: flex; gap: 0.9rem;">
                             <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Día</label><input type="number" id="set-precio-bici-dia" min="1"></div>
@@ -599,15 +680,38 @@
 
                 <div id="subtab-mensuales" class="subtab-content hidden">
                     <h3>Clientes Mensuales</h3>
-                    <div class="form-group" style="margin-top: 0.9rem;"><label>Valor Mensualidad</label><input type="number" id="set-precio-mensual" min="1"></div>
-                    <div class="form-group" style="background: var(--bg-body); padding: 0.9rem; border-radius: 5px; border: 1px dashed var(--border);">
-                        <label>Agregar Cliente</label>
-                        <div class="input-group" style="margin-bottom: 0.6rem;">
-                            <input type="text" id="input-add-mensual" placeholder="Placa" style="text-transform: uppercase;">
-                            <input type="number" id="input-dia-corte" placeholder="Día corte" min="1" max="31" style="max-width: 9rem;">
+                    <form id="form-tarifa-mensual" class="monthly-form">
+                        <div class="form-group">
+                            <label for="set-precio-mensual">Tarifa mensual general (COP)</label>
+                            <input type="number" id="set-precio-mensual" min="1" step="1" required>
                         </div>
-                        <button class="btn btn-primary btn-block" id="btn-add-mensual">Agregar</button>
-                    </div>
+                        <button type="submit" class="btn btn-primary">Guardar tarifa mensual</button>
+                    </form>
+                    <form id="form-mensual" class="monthly-form">
+                        <h4 id="titulo-form-mensual">Agregar cliente mensual</h4>
+                        <div class="form-group">
+                            <label for="input-add-mensual">Placa</label>
+                            <input type="text" id="input-add-mensual" placeholder="ABC123" autocapitalize="characters" style="text-transform: uppercase;" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-propietario-mensual">Nombre del propietario</label>
+                            <input type="text" id="input-propietario-mensual" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-celular-mensual">Celular</label>
+                            <input type="tel" id="input-celular-mensual" placeholder="300 123 4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-inicio-contrato">Inicio de contrato</label>
+                            <input type="date" id="input-inicio-contrato" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-dia-corte">Día de corte mensual</label>
+                            <input type="number" id="input-dia-corte" min="1" max="31" step="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-add-mensual">Agregar cliente</button>
+                        <button type="button" class="btn btn-secondary hidden" id="btn-cancelar-edicion-mensual">Cancelar</button>
+                    </form>
                     <div class="tags-container" id="lista-mensuales"></div>
                 </div>
 
@@ -655,10 +759,10 @@
                         <button class="tab-btn report-filter" onclick="filtrarReporte('year')">Año</button>
                     </div>
                     <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                        <div style="background: var(--primary); color: white; padding: 1rem; border-radius: 8px; flex: 1; min-width: 200px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="background: var(--primary); color: white; padding: 1rem; flex: 1; min-width: 200px; display: flex; justify-content: space-between; align-items: center;">
                             <h4 style="margin: 0;">Total:</h4><h2 id="total-recaudado" style="margin: 0;">$ 0</h2>
                         </div>
-                        <div style="background: var(--success); color: white; padding: 1rem; border-radius: 8px; flex: 1; min-width: 200px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="background: var(--success); color: white; padding: 1rem; flex: 1; min-width: 200px; display: flex; justify-content: space-between; align-items: center;">
                             <h4 style="margin: 0;">Recarga ⚡:</h4><h2 id="total-recaudado-recarga" style="margin: 0;">$ 0</h2>
                         </div>
                     </div>
@@ -674,7 +778,7 @@
                 <div id="subtab-movimientos" class="subtab-content hidden">
                     <h3>Movimientos de Caja</h3>
                     <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Registra los gastos que salen de la caja.</p>
-                    <div style="background: var(--bg-body); padding: 1rem; border-radius: 8px; border: 1px dashed var(--border); margin-bottom: 1rem;">
+                    <div style="background: var(--bg-body); padding: 1rem; margin-bottom: 1rem;">
                         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.6rem;">
                             <div style="flex: 1; min-width: 8rem;"><label>Monto</label><input type="number" id="mov-monto" placeholder="15000" min="1"></div>
                             <div style="flex: 2; min-width: 12rem;"><label>Descripción</label><input type="text" id="mov-descripcion" placeholder="Ej: Almuerzo"></div>
@@ -689,18 +793,18 @@
                     <h3>Cierre de Caja</h3>
                     <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Apertura al inicio del día y cierre al finalizar.</p>
                     <button id="btn-action-caja" class="btn btn-success btn-block" style="font-size: 1.2rem; padding: 1rem; margin-bottom: 1rem;">🔓 Apertura de Caja</button>
-                    <div id="cierre-cerrada-info" style="text-align:center; padding: 2rem; background: var(--bg-body); border-radius: 8px; border: 1px dashed var(--border);">
+                    <div id="cierre-cerrada-info" style="text-align:center; padding: 2rem; background: var(--bg-body);">
                         <h2 style="color: var(--primary); margin-bottom: 0.5rem;">🔒 Caja Cerrada</h2>
                         <p style="color: var(--text-muted);">Presiona "Apertura de Caja" para indicar el efectivo inicial.</p>
                     </div>
                     <div id="cierre-abierta-info" class="hidden">
-                        <div style="background: var(--bg-body); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <div style="background: var(--bg-body); padding: 1.25rem;">
                             <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border);"><span>💼 Fondo Inicial:</span><strong id="cierre-apertura">$ 0</strong></div>
                             <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border);"><span>💵 Efectivo Cobrado:</span><strong id="cierre-efectivo">$ 0</strong></div>
                             <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border);"><span>💳 Transferencia:</span><strong id="cierre-transferencia">$ 0</strong></div>
                             <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border); color: var(--danger);"><span>📤 Gastos/Retiros:</span><strong id="cierre-gastos">$ 0</strong></div>
                             <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 2px solid var(--border);"><span>⚡ Recaudo Eléctrico:</span><strong id="cierre-recarga">$ 0</strong></div>
-                            <div style="display: flex; justify-content: space-between; padding: 1rem; font-size: 1.3rem; background: var(--primary); color: white; border-radius: 8px; margin-top: 0.6rem;"><span>💰 Efectivo Esperado:</span><strong id="cierre-efectivo-esperado">$ 0</strong></div>
+                            <div style="display: flex; justify-content: space-between; padding: 1rem; font-size: 1.3rem; background: var(--primary); color: white; margin-top: 0.6rem;"><span>💰 Efectivo Esperado:</span><strong id="cierre-efectivo-esperado">$ 0</strong></div>
                         </div>
                         <small style="color: var(--text-muted); display: block; margin-top: 0.6rem;">Efectivo Esperado = Fondo + Efectivo - Gastos</small>
                     </div>
@@ -718,10 +822,10 @@
                     </div>
                     <div class="checkbox-group" style="margin-top: 0.6rem;">
                         <input type="checkbox" id="set-mobile-first">
-                        <label for="set-mobile-first">Activar modo Mobile First</label>
+                        <label for="set-mobile-first">Usar el menú inferior también en pantallas anchas</label>
                     </div>
                 </div>
-                <div style="background: var(--bg-body); padding: 1.25rem; border-radius: 5px; border: 1px solid var(--border); margin-top: 1rem;">
+                <div style="background: var(--bg-body); padding: 1.25rem; margin-top: 1rem;">
                     <h4 style="margin-bottom: 1.5rem;">Paleta de Colores</h4>
                     <div class="color-picker" id="color-picker">
                         <div class="color-option" data-color="default" style="background-color: #007bff;">🔵<small>Clásico</small></div>
@@ -763,7 +867,7 @@
                     <p style="color: var(--text-muted); font-size: 0.95rem;">Versión 1.0.0</p>
                 </div>
 
-                <div style="background: var(--bg-body); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+                <div style="background: var(--bg-body); padding: 1.25rem; margin-bottom: 1.5rem;">
                     <h4 style="margin-bottom: 0.6rem; color: var(--primary);">Sobre la aplicación</h4>
                     <p style="font-size: 0.95rem; line-height: 1.5; color: var(--text-main);">
                         Sistema integral de gestión de parqueaderos diseñado para optimizar la operación diaria. Permite el control de entradas y salidas, facturación con impresión térmica, gestión de clientes mensuales, convenios con comercios y un módulo completo de cierre de caja con exportación de reportes en CSV.
@@ -867,6 +971,7 @@
                 <div class="colombian-plate">
                     <div class="plate-inner">
                         <div class="plate-number" id="placa-visual-number">ABC123</div>
+                        <span class="plate-country" aria-hidden="true">COLOMBIA</span>
                     </div>
                 </div>
             </div>
@@ -895,12 +1000,12 @@
         <div class="modal-content" style="max-width: 32rem;">
             <h3 style="margin-bottom: 0.6rem;">🔐 Cierre de Caja</h3>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Cuenta el dinero físico y regístralo para hacer el cruce. Al cerrar, se limpiará la lista del día.</p>
-            <div style="background: var(--bg-body); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+            <div style="background: var(--bg-body); padding: 1rem; margin-bottom: 1rem;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;"><span>Efectivo Esperado:</span><strong id="modal-cierre-esperado">$ 0</strong></div>
                 <div style="font-size: 0.85rem; color: var(--text-muted);">Fondo + Efectivo - Gastos</div>
             </div>
             <div class="form-group"><label>¿Cuánto dinero contó en caja?</label><input type="number" id="input-conteo-cierre" placeholder="Ej: 120000" min="0" style="font-size: 1.3rem; text-align: center;"></div>
-            <div id="modal-diferencia-box" style="padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1rem; display: none;">
+            <div id="modal-diferencia-box" style="padding: 1rem; text-align: center; margin-bottom: 1rem; display: none;">
                 <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">DIFERENCIA</div>
                 <div id="modal-diferencia-valor" style="font-size: 1.5rem; font-weight: bold;">$ 0</div>
             </div>
@@ -1130,8 +1235,10 @@
             document.body.classList.add('printer-' + appState.settings.printerWidth + 'mm');
         }
 
+        const pantallaMovil = window.matchMedia("(max-width: 640px)");
+
         function aplicarModoMobile() {
-            if (appState.settings.mobileFirst) {
+            if (pantallaMovil.matches || appState.settings.mobileFirst) {
                 document.documentElement.classList.add('mobile-first');
                 syncMobileAppBar();
                 cambiarSeccionMobile('inicio');
@@ -1155,6 +1262,9 @@
         }
 
         function configurarMobileNav() {
+            pantallaMovil.addEventListener('change', () => {
+                if (!appState.settings.mobileFirst) aplicarModoMobile();
+            });
             document.querySelectorAll('.mobile-nav-item').forEach(btn => btn.addEventListener('click', () => cambiarSeccionMobile(btn.dataset.section)));
             document.getElementById('mobile-theme-btn').addEventListener('click', () => themeToggleBtn.click());
             document.getElementById('mobile-save-btn').addEventListener('click', () => document.getElementById('btn-save-settings-top').click());
@@ -1289,6 +1399,9 @@
                 let html = '';
                 html += `<div class="plate-info-row"><span class="lbl">Tipo:</span><span class="val">👥 Cliente Mensual</span></div>`;
                 html += `<div class="plate-info-row"><span class="lbl">Estado:</span><span class="val">${mensual.dentro ? '🟢 DENTRO' : '🔴 FUERA'}</span></div>`;
+                html += '<div class="plate-info-row"><span class="lbl">Propietario:</span><span class="val" id="placa-propietario"></span></div>';
+                html += '<div class="plate-info-row"><span class="lbl">Celular:</span><span class="val" id="placa-celular"></span></div>';
+                html += `<div class="plate-info-row"><span class="lbl">Inicio de contrato:</span><span class="val">${formatearInicioContrato(mensual.inicioContrato)}</span></div>`;
                 html += `<div class="plate-info-row"><span class="lbl">Día de corte:</span><span class="val">${mensual.diaCorte} de cada mes</span></div>`;
                 const hoy = new Date(); hoy.setHours(0,0,0,0);
                 let pago = new Date(hoy.getFullYear(), hoy.getMonth(), mensual.diaCorte);
@@ -1296,7 +1409,18 @@
                 const dias = Math.ceil(Math.abs(pago - hoy) / 86400000);
                 html += `<div class="plate-info-row"><span class="lbl">Próximo pago:</span><span class="val">Faltan ${dias} día${dias !== 1 ? 's' : ''}</span></div>`;
                 infoBlock.innerHTML = html;
-                
+                infoBlock.querySelector('#placa-propietario').textContent = mensual.propietario || 'Sin registrar';
+                const contacto = infoBlock.querySelector('#placa-celular');
+                const numero = (mensual.celular || '').replace(/[\s()-]/g, '');
+                if (/^\+?[0-9]{7,15}$/.test(numero)) {
+                    const enlace = document.createElement('a');
+                    enlace.href = 'tel:' + numero;
+                    enlace.textContent = mensual.celular;
+                    contacto.appendChild(enlace);
+                } else {
+                    contacto.textContent = mensual.celular || 'Sin registrar';
+                }
+
                 btnAction.innerText = mensual.dentro ? 'Marcar como Salida' : 'Marcar como Entrada';
                 btnAction.style.display = '';
                 btnAction.onclick = () => {
@@ -1507,7 +1631,7 @@
                 const tv = v.tipo || 'carro';
                 let ico = tv === 'moto' ? '🏍️' : (tv === 'bicicleta' ? '🚲' : '🚗');
                 if (v.esElectrico) ico += '⚡';
-                tr.innerHTML = `<td style="font-weight:bold;"><span class="placa-clickable" onclick="abrirModalPlaca('${v.placa}')">${v.placa}</span></td><td>${ico}</td><td>${v.box}</td><td>${horaStr}</td><td><button class="btn btn-danger btn-sm" onclick="prepararSalidaTabla('${v.placa}')">Cobrar</button></td>`;
+                tr.innerHTML = `<td style="font-weight:bold;"><button type="button" class="placa-clickable" onclick="abrirModalPlaca('${v.placa}')">${v.placa}</button></td><td>${ico}</td><td>${v.box}</td><td>${horaStr}</td><td><button class="btn btn-danger btn-sm" onclick="prepararSalidaTabla('${v.placa}')">Cobrar</button></td>`;
                 tablaVehiculos.appendChild(tr);
             });
         }
@@ -1525,7 +1649,7 @@
                 let alerta = `<span style="color:var(--success); font-weight:bold; font-size:0.85rem;">Faltan ${dias}d</span>`;
                 if (dias <= 3) alerta = `<span class="badge bg-warning">${dias}d</span>`;
                 else if (dias === 0) alerta = `<span class="badge bg-danger">HOY</span>`;
-                tr.innerHTML = `<td style="font-weight:bold;"><span class="placa-clickable" onclick="abrirModalPlaca('${m.placa}')">${m.placa}</span></td><td>${badge}</td><td>${alerta}</td><td><button class="btn btn-secondary btn-sm" onclick="toggleMensualRapido('${m.placa}')">Cambiar</button></td>`;
+                tr.innerHTML = `<td style="font-weight:bold;"><button type="button" class="placa-clickable" onclick="abrirModalPlaca('${m.placa}')">${m.placa}</button></td><td>${badge}</td><td>${alerta}</td><td><button class="btn btn-secondary btn-sm" onclick="toggleMensualRapido('${m.placa}')">Cambiar</button></td>`;
                 tablaMensuales.appendChild(tr);
             });
         }
@@ -1567,7 +1691,7 @@
                 const tooltip = [r.comment, r.convenio ? `Convenio: ${r.convenio} (${r.convenioHoras}h) - Descuento: $${(r.descuento || 0).toLocaleString('es-CO')}` : ''].filter(Boolean).join(' | ');
                 const tr = document.createElement('tr');
                 tr.setAttribute('title', tooltip);
-                tr.innerHTML = `<td style="font-size:0.85rem;">${fechaStr}</td><td style="font-weight:bold;"><span class="placa-clickable" onclick="abrirHistorialPlaca('${r.placa}')">${r.placa}</span>${cIco}${convIco}</td><td>${ico}</td><td>${payIco}</td><td style="font-size:0.85rem;">${desg}</td><td style="font-weight:bold; color:var(--success);">$${r.total.toLocaleString('es-CO')}</td>`;
+                tr.innerHTML = `<td style="font-size:0.85rem;">${fechaStr}</td><td style="font-weight:bold;"><button type="button" class="placa-clickable" onclick="abrirHistorialPlaca('${r.placa}')">${r.placa}</button>${cIco}${convIco}</td><td>${ico}</td><td>${payIco}</td><td style="font-size:0.85rem;">${desg}</td><td style="font-weight:bold; color:var(--success);">$${r.total.toLocaleString('es-CO')}</td>`;
                 tablaHistorial.appendChild(tr);
             });
             document.getElementById('total-recaudado').innerText = `$ ${total.toLocaleString('es-CO')}`;
@@ -1969,30 +2093,116 @@
             }
         });
 
-        document.getElementById('btn-add-mensual').addEventListener('click', () => {
-            const placa = document.getElementById('input-add-mensual').value.trim().toUpperCase();
-            const dia = parseInt(document.getElementById('input-dia-corte').value);
-            if (!placa || isNaN(dia) || dia < 1 || dia > 31) return mostrarAlerta("Datos inválidos.", "error");
-            if (appState.settings.mensuales.some(m => m.placa === placa)) return mostrarAlerta("Placa ya existe.", "error");
-            appState.settings.mensuales.push({ placa, dentro: false, diaCorte: dia });
-            document.getElementById('input-add-mensual').value = '';
-            document.getElementById('input-dia-corte').value = '';
+        const formMensual = document.getElementById('form-mensual');
+        const placaMensual = document.getElementById('input-add-mensual');
+        const propietarioMensual = document.getElementById('input-propietario-mensual');
+        const celularMensual = document.getElementById('input-celular-mensual');
+        const inicioContrato = document.getElementById('input-inicio-contrato');
+        const diaCorteMensual = document.getElementById('input-dia-corte');
+        const cancelarEdicionMensual = document.getElementById('btn-cancelar-edicion-mensual');
+        let mensualEnEdicion = null;
+
+        function formatearInicioContrato(fecha) {
+            return fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-CO') : 'Sin registrar';
+        }
+
+        function prepararFormMensual(cliente = null) {
+            mensualEnEdicion = cliente;
+            placaMensual.value = cliente?.placa || '';
+            placaMensual.readOnly = Boolean(cliente);
+            propietarioMensual.value = cliente?.propietario || '';
+            celularMensual.value = cliente?.celular || '';
+            propietarioMensual.required = !cliente || Boolean(cliente.propietario);
+            celularMensual.required = !cliente || Boolean(cliente.celular);
+            inicioContrato.value = cliente?.inicioContrato || '';
+            diaCorteMensual.value = cliente?.diaCorte || '';
+            document.getElementById('titulo-form-mensual').textContent = cliente ? 'Editar contrato mensual' : 'Agregar cliente mensual';
+            document.getElementById('btn-add-mensual').textContent = cliente ? 'Guardar contrato' : 'Agregar cliente';
+            cancelarEdicionMensual.classList.toggle('hidden', !cliente);
+        }
+
+        document.getElementById('btn-nuevo-mensual').addEventListener('click', () => {
+            if (document.documentElement.classList.contains('mobile-first')) cambiarSeccionMobile('ajustes');
+            else document.getElementById('btn-settings').click();
+            document.querySelector('#content-config [data-subtab="mensuales"]').click();
+            prepararFormMensual();
+            placaMensual.focus();
+        });
+
+        document.getElementById('form-tarifa-mensual').addEventListener('submit', e => {
+            e.preventDefault();
+            if (!e.currentTarget.reportValidity()) return;
+            appState.settings.precioMensual = document.getElementById('set-precio-mensual').valueAsNumber;
+            guardarDatos();
+            mostrarAlerta('Tarifa mensual guardada.');
+        });
+
+        inicioContrato.addEventListener('change', () => {
+            if (!diaCorteMensual.value && inicioContrato.value) diaCorteMensual.value = Number(inicioContrato.value.split('-')[2]);
+        });
+
+        cancelarEdicionMensual.addEventListener('click', () => prepararFormMensual());
+
+        formMensual.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!formMensual.reportValidity()) return;
+            const placa = placaMensual.value.trim().toUpperCase();
+            if (!mensualEnEdicion && !/^[A-Z0-9][A-Z0-9 -]*$/.test(placa)) return mostrarAlerta('Ingrese una placa válida.', 'error');
+            if (!mensualEnEdicion && appState.settings.mensuales.some(m => m.placa === placa)) {
+                return mostrarAlerta('La placa ya está registrada como mensual.', 'error');
+            }
+            const propietario = propietarioMensual.value.trim();
+            const celular = celularMensual.value.trim();
+            if (propietarioMensual.required && !propietario) return mostrarAlerta('Ingrese el nombre del propietario.', 'error');
+            if ((celularMensual.required || celular) && !/^\+?[0-9]{7,15}$/.test(celular.replace(/[\s()-]/g, ''))) {
+                return mostrarAlerta('Ingrese un número de celular válido.', 'error');
+            }
+            const contrato = {
+                propietario,
+                celular,
+                inicioContrato: inicioContrato.value,
+                diaCorte: diaCorteMensual.valueAsNumber
+            };
+            if (mensualEnEdicion) Object.assign(mensualEnEdicion, contrato);
+            else appState.settings.mensuales.push({ placa, dentro: false, ...contrato });
+            guardarDatos();
+            prepararFormMensual();
             renderizarMensualesSettings();
             renderizarTablaMensuales();
+            mostrarAlerta('Contrato mensual guardado.');
         });
 
         function renderizarMensualesSettings() {
-            const c = document.getElementById('lista-mensuales');
-            c.innerHTML = '';
-            appState.settings.mensuales.forEach((m, i) => {
+            const lista = document.getElementById('lista-mensuales');
+            lista.replaceChildren();
+            appState.settings.mensuales.forEach((cliente, i) => {
                 const tag = document.createElement('div');
                 tag.className = 'tag';
-                tag.innerHTML = `${m.dentro ? '🟢' : '🔴'} ${m.placa} (Corte: ${m.diaCorte}) <span onclick="eliminarMensual(${i})">×</span>`;
-                c.appendChild(tag);
+                tag.textContent = cliente.placa + ' · Inicio: ' + formatearInicioContrato(cliente.inicioContrato) + ' · Corte: ' + cliente.diaCorte;
+                const editar = document.createElement('button');
+                editar.type = 'button';
+                editar.className = 'btn btn-secondary btn-sm';
+                editar.textContent = 'Editar';
+                editar.addEventListener('click', () => {
+                    prepararFormMensual(cliente);
+                    inicioContrato.focus();
+                });
+                const eliminar = document.createElement('button');
+                eliminar.type = 'button';
+                eliminar.className = 'btn btn-danger btn-sm';
+                eliminar.textContent = 'Eliminar';
+                eliminar.addEventListener('click', () => {
+                    if (!confirm('¿Eliminar el cliente mensual ' + cliente.placa + '?')) return;
+                    appState.settings.mensuales.splice(i, 1);
+                    if (mensualEnEdicion === cliente) prepararFormMensual();
+                    guardarDatos();
+                    renderizarMensualesSettings();
+                    renderizarTablaMensuales();
+                });
+                tag.append(editar, eliminar);
+                lista.appendChild(tag);
             });
         }
-
-        window.eliminarMensual = i => { appState.settings.mensuales.splice(i, 1); renderizarMensualesSettings(); renderizarTablaMensuales(); };
 
         document.getElementById('btn-save-settings-top').addEventListener('click', () => {
             appState.settings.fontSize = document.getElementById('set-font-size').value;
@@ -2008,7 +2218,6 @@
             appState.settings.tarifas.bicicleta.dia = parseInt(document.getElementById('set-precio-bici-dia').value);
             appState.settings.tarifas.bicicleta.noche = parseInt(document.getElementById('set-precio-bici-noche').value);
             appState.settings.horaInicioNoche = document.getElementById('set-hora-noche').value;
-            appState.settings.precioMensual = parseInt(document.getElementById('set-precio-mensual').value);
             appState.settings.habilitarRecarga = document.getElementById('set-habilitar-recarga').checked;
             appState.settings.precioRecarga = parseInt(document.getElementById('set-precio-recarga').value);
             appState.settings.ticketDisclaimer = document.getElementById('set-ticket-disclaimer').value;
@@ -2029,7 +2238,7 @@
             guardarDatos();
             actualizarTextosSettings();
             mostrarAlerta("Ajustes guardados.", "success");
-            if (!appState.settings.mobileFirst) { viewSettings.classList.add('hidden'); viewDashboard.classList.remove('hidden'); }
+            if (!pantallaMovil.matches && !appState.settings.mobileFirst) { viewSettings.classList.add('hidden'); viewDashboard.classList.remove('hidden'); }
             verificarRecargaEnDashboard();
         });
 
