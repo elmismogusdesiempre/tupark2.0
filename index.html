@@ -131,6 +131,7 @@
 
         /* ================= PLACA CLICKABLE + MODAL PLACA ================= */
         .placa-clickable, .colombian-plate, .plate-field {
+            --plate-font: "Arial Black", system-ui, sans-serif;
             --plate-yellow: #ffd445;
             --plate-ink: #201a0c;
             background: var(--plate-yellow);
@@ -141,8 +142,10 @@
             padding: 0.25rem 0.55rem;
             border: 0;
             cursor: pointer;
-            font-family: "Courier New", monospace;
-            font-weight: 800;
+            font-family: var(--plate-font);
+            font-size: 0.9rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
             letter-spacing: 0.055em;
             white-space: nowrap;
         }
@@ -170,8 +173,8 @@
         .colombian-plate::after, .plate-field::after { right: 0.75rem; }
         .plate-inner { padding: 0.7rem 0.3rem 0.2rem; }
         .plate-number {
-            font-family: "Courier New", monospace;
-            font-size: clamp(1.65rem, 8vw, 2.8rem);
+            font-family: var(--plate-font);
+            font-size: clamp(2rem, 10vw, 3.5rem);
             font-weight: 900;
             letter-spacing: 0.1em;
             line-height: 1;
@@ -371,16 +374,19 @@
         .monthly-card { background: var(--monthly-bg); }
         .registration-form {
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
             align-items: end;
             gap: 0.8rem;
         }
-        .plate-field { position: relative; padding: 0.5rem 0 0.4rem; }
+        .plate-field { position: relative; padding: 0.75rem 0.4rem 0.55rem; }
         #input-placa {
             background: transparent;
             color: var(--plate-ink);
-            font: 800 1.5rem "Courier New", monospace;
-            letter-spacing: 0.12em;
+            min-height: 4.4rem;
+            padding: 0.4rem;
+            font: 900 clamp(1.75rem, 4.5vw, 3.5rem)/1.1 var(--plate-font);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.06em;
             text-align: center;
             text-transform: uppercase;
         }
@@ -393,10 +399,16 @@
             outline: 2px solid currentColor;
             outline-offset: 2px;
         }
-        html.mobile-first #input-placa { font-size: 1.5rem !important; padding: 0.6rem !important; }
+        html.mobile-first .registration-form { grid-template-columns: minmax(0, 1fr) auto; }
+        html.mobile-first .registration-form > :first-child { grid-column: 1 / -1; }
+        html.mobile-first #input-placa {
+            min-height: 4.8rem;
+            font-size: clamp(2.25rem, 11vw, 4rem) !important;
+            padding: 0.35rem !important;
+        }
         @media (max-width: 640px) {
             body { padding: 0.75rem; }
-            .registration-form { grid-template-columns: minmax(0, 1fr); }
+            .mobile-first-toggle-card { display: none; }
             .header-buttons button { padding-inline: 0.55rem; }
             .table-header .search-box { width: min(100%, 15rem); }
         }
@@ -788,7 +800,7 @@
                     </div>
                     <div class="checkbox-group" style="margin-top: 0.6rem;">
                         <input type="checkbox" id="set-mobile-first">
-                        <label for="set-mobile-first">Activar modo Mobile First</label>
+                        <label for="set-mobile-first">Usar el menú inferior también en pantallas anchas</label>
                     </div>
                 </div>
                 <div style="background: var(--bg-body); padding: 1.25rem; margin-top: 1rem;">
@@ -1201,8 +1213,10 @@
             document.body.classList.add('printer-' + appState.settings.printerWidth + 'mm');
         }
 
+        const pantallaMovil = window.matchMedia("(max-width: 640px)");
+
         function aplicarModoMobile() {
-            if (appState.settings.mobileFirst) {
+            if (pantallaMovil.matches || appState.settings.mobileFirst) {
                 document.documentElement.classList.add('mobile-first');
                 syncMobileAppBar();
                 cambiarSeccionMobile('inicio');
@@ -1226,6 +1240,9 @@
         }
 
         function configurarMobileNav() {
+            pantallaMovil.addEventListener('change', () => {
+                if (!appState.settings.mobileFirst) aplicarModoMobile();
+            });
             document.querySelectorAll('.mobile-nav-item').forEach(btn => btn.addEventListener('click', () => cambiarSeccionMobile(btn.dataset.section)));
             document.getElementById('mobile-theme-btn').addEventListener('click', () => themeToggleBtn.click());
             document.getElementById('mobile-save-btn').addEventListener('click', () => document.getElementById('btn-save-settings-top').click());
@@ -2100,7 +2117,7 @@
             guardarDatos();
             actualizarTextosSettings();
             mostrarAlerta("Ajustes guardados.", "success");
-            if (!appState.settings.mobileFirst) { viewSettings.classList.add('hidden'); viewDashboard.classList.remove('hidden'); }
+            if (!pantallaMovil.matches && !appState.settings.mobileFirst) { viewSettings.classList.add('hidden'); viewDashboard.classList.remove('hidden'); }
             verificarRecargaEnDashboard();
         });
 
