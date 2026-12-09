@@ -50,7 +50,7 @@
         .card { background: var(--bg-card); padding: 1.25rem; margin-bottom: 1rem; }
         .form-group { margin-bottom: 0.9rem; }
         label { display: block; margin-bottom: 0.3rem; font-weight: bold; font-size: 0.9rem; }
-        input[type="text"], input[type="number"], input[type="time"], input[type="file"], input[type="password"], input[type="tel"], select, textarea { width: 100%; padding: 0.6rem; border: 0; border-radius: 0; background: var(--field-bg); color: var(--text-main); font-size: 1rem; font-family: inherit; }
+        input[type="text"], input[type="number"], input[type="time"], input[type="date"], input[type="file"], input[type="password"], input[type="tel"], select, textarea { width: 100%; padding: 0.6rem; border: 0; border-radius: 0; background: var(--field-bg); color: var(--text-main); font-size: 1rem; font-family: inherit; }
         textarea { resize: vertical; min-height: 4rem; }
         .input-group { display: flex; gap: 0.6rem; }
         .checkbox-group { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.6rem; background: var(--bg-body); border-radius: 0;  }
@@ -372,6 +372,8 @@
         .header-buttons button:hover { background: #41575b; }
         .registration-card { background: var(--registration-bg); }
         .monthly-card { background: var(--monthly-bg); }
+        .monthly-form { background: var(--monthly-bg); padding: 1rem; margin-top: 0.9rem; }
+        .monthly-form h4 { margin-bottom: 0.75rem; }
         .registration-form {
             display: grid;
             grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
@@ -553,6 +555,7 @@
 
             <div class="card monthly-card">
                 <h3>Clientes Mensuales</h3>
+                <button type="button" class="btn btn-primary btn-block" id="btn-nuevo-mensual">+ Agregar cliente mensual</button>
                 <div style="overflow-x: auto;">
                     <table>
                         <thead><tr><th>Placa</th><th>Estado</th><th>Corte</th><th>Acción</th></tr></thead>
@@ -579,9 +582,9 @@
             <div id="content-config">
                 <div class="subtabs">
                     <button class="subtab-btn active" data-subtab="general">🏢 General</button>
+                    <button class="subtab-btn" data-subtab="mensuales">👥 Mensuales</button>
                     <button class="subtab-btn" data-subtab="tarifas">💵 Tarifas</button>
                     <button class="subtab-btn" data-subtab="convenios">🤝 Convenios</button>
-                    <button class="subtab-btn" data-subtab="mensuales">👥 Mensuales</button>
                     <button class="subtab-btn" data-subtab="ticket">🧾 Ticket</button>
                 </div>
 
@@ -681,15 +684,30 @@
 
                 <div id="subtab-mensuales" class="subtab-content hidden">
                     <h3>Clientes Mensuales</h3>
-                    <div class="form-group" style="margin-top: 0.9rem;"><label>Valor Mensualidad</label><input type="number" id="set-precio-mensual" min="1"></div>
-                    <div class="form-group" style="background: var(--bg-body); padding: 0.9rem;">
-                        <label>Agregar Cliente</label>
-                        <div class="input-group" style="margin-bottom: 0.6rem;">
-                            <input type="text" id="input-add-mensual" placeholder="Placa" style="text-transform: uppercase;">
-                            <input type="number" id="input-dia-corte" placeholder="Día corte" min="1" max="31" style="max-width: 9rem;">
+                    <form id="form-tarifa-mensual" class="monthly-form">
+                        <div class="form-group">
+                            <label for="set-precio-mensual">Tarifa mensual general (COP)</label>
+                            <input type="number" id="set-precio-mensual" min="1" step="1" required>
                         </div>
-                        <button class="btn btn-primary btn-block" id="btn-add-mensual">Agregar</button>
-                    </div>
+                        <button type="submit" class="btn btn-primary">Guardar tarifa mensual</button>
+                    </form>
+                    <form id="form-mensual" class="monthly-form">
+                        <h4 id="titulo-form-mensual">Agregar cliente mensual</h4>
+                        <div class="form-group">
+                            <label for="input-add-mensual">Placa</label>
+                            <input type="text" id="input-add-mensual" placeholder="ABC123" autocapitalize="characters" style="text-transform: uppercase;" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-inicio-contrato">Inicio de contrato</label>
+                            <input type="date" id="input-inicio-contrato" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-dia-corte">Día de corte mensual</label>
+                            <input type="number" id="input-dia-corte" min="1" max="31" step="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-add-mensual">Agregar cliente</button>
+                        <button type="button" class="btn btn-secondary hidden" id="btn-cancelar-edicion-mensual">Cancelar</button>
+                    </form>
                     <div class="tags-container" id="lista-mensuales"></div>
                 </div>
 
@@ -1377,6 +1395,7 @@
                 let html = '';
                 html += `<div class="plate-info-row"><span class="lbl">Tipo:</span><span class="val">👥 Cliente Mensual</span></div>`;
                 html += `<div class="plate-info-row"><span class="lbl">Estado:</span><span class="val">${mensual.dentro ? '🟢 DENTRO' : '🔴 FUERA'}</span></div>`;
+                html += `<div class="plate-info-row"><span class="lbl">Inicio de contrato:</span><span class="val">${formatearInicioContrato(mensual.inicioContrato)}</span></div>`;
                 html += `<div class="plate-info-row"><span class="lbl">Día de corte:</span><span class="val">${mensual.diaCorte} de cada mes</span></div>`;
                 const hoy = new Date(); hoy.setHours(0,0,0,0);
                 let pago = new Date(hoy.getFullYear(), hoy.getMonth(), mensual.diaCorte);
@@ -2057,30 +2076,99 @@
             }
         });
 
-        document.getElementById('btn-add-mensual').addEventListener('click', () => {
-            const placa = document.getElementById('input-add-mensual').value.trim().toUpperCase();
-            const dia = parseInt(document.getElementById('input-dia-corte').value);
-            if (!placa || isNaN(dia) || dia < 1 || dia > 31) return mostrarAlerta("Datos inválidos.", "error");
-            if (appState.settings.mensuales.some(m => m.placa === placa)) return mostrarAlerta("Placa ya existe.", "error");
-            appState.settings.mensuales.push({ placa, dentro: false, diaCorte: dia });
-            document.getElementById('input-add-mensual').value = '';
-            document.getElementById('input-dia-corte').value = '';
+        const formMensual = document.getElementById('form-mensual');
+        const placaMensual = document.getElementById('input-add-mensual');
+        const inicioContrato = document.getElementById('input-inicio-contrato');
+        const diaCorteMensual = document.getElementById('input-dia-corte');
+        const cancelarEdicionMensual = document.getElementById('btn-cancelar-edicion-mensual');
+        let mensualEnEdicion = null;
+
+        function formatearInicioContrato(fecha) {
+            return fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-CO') : 'Sin registrar';
+        }
+
+        function prepararFormMensual(cliente = null) {
+            mensualEnEdicion = cliente;
+            placaMensual.value = cliente?.placa || '';
+            placaMensual.readOnly = Boolean(cliente);
+            inicioContrato.value = cliente?.inicioContrato || '';
+            diaCorteMensual.value = cliente?.diaCorte || '';
+            document.getElementById('titulo-form-mensual').textContent = cliente ? 'Editar contrato mensual' : 'Agregar cliente mensual';
+            document.getElementById('btn-add-mensual').textContent = cliente ? 'Guardar contrato' : 'Agregar cliente';
+            cancelarEdicionMensual.classList.toggle('hidden', !cliente);
+        }
+
+        document.getElementById('btn-nuevo-mensual').addEventListener('click', () => {
+            if (document.documentElement.classList.contains('mobile-first')) cambiarSeccionMobile('ajustes');
+            else document.getElementById('btn-settings').click();
+            document.querySelector('#content-config [data-subtab="mensuales"]').click();
+            prepararFormMensual();
+            placaMensual.focus();
+        });
+
+        document.getElementById('form-tarifa-mensual').addEventListener('submit', e => {
+            e.preventDefault();
+            if (!e.currentTarget.reportValidity()) return;
+            appState.settings.precioMensual = document.getElementById('set-precio-mensual').valueAsNumber;
+            guardarDatos();
+            mostrarAlerta('Tarifa mensual guardada.');
+        });
+
+        inicioContrato.addEventListener('change', () => {
+            if (!diaCorteMensual.value && inicioContrato.value) diaCorteMensual.value = Number(inicioContrato.value.split('-')[2]);
+        });
+
+        cancelarEdicionMensual.addEventListener('click', () => prepararFormMensual());
+
+        formMensual.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!formMensual.reportValidity()) return;
+            const placa = placaMensual.value.trim().toUpperCase();
+            if (!mensualEnEdicion && !/^[A-Z0-9][A-Z0-9 -]*$/.test(placa)) return mostrarAlerta('Ingrese una placa válida.', 'error');
+            if (!mensualEnEdicion && appState.settings.mensuales.some(m => m.placa === placa)) {
+                return mostrarAlerta('La placa ya está registrada como mensual.', 'error');
+            }
+            const contrato = { inicioContrato: inicioContrato.value, diaCorte: diaCorteMensual.valueAsNumber };
+            if (mensualEnEdicion) Object.assign(mensualEnEdicion, contrato);
+            else appState.settings.mensuales.push({ placa, dentro: false, ...contrato });
+            guardarDatos();
+            prepararFormMensual();
             renderizarMensualesSettings();
             renderizarTablaMensuales();
+            mostrarAlerta('Contrato mensual guardado.');
         });
 
         function renderizarMensualesSettings() {
-            const c = document.getElementById('lista-mensuales');
-            c.innerHTML = '';
-            appState.settings.mensuales.forEach((m, i) => {
+            const lista = document.getElementById('lista-mensuales');
+            lista.replaceChildren();
+            appState.settings.mensuales.forEach((cliente, i) => {
                 const tag = document.createElement('div');
                 tag.className = 'tag';
-                tag.innerHTML = `${m.dentro ? '🟢' : '🔴'} ${m.placa} (Corte: ${m.diaCorte}) <span onclick="eliminarMensual(${i})">×</span>`;
-                c.appendChild(tag);
+                tag.textContent = cliente.placa + ' · Inicio: ' + formatearInicioContrato(cliente.inicioContrato) + ' · Corte: ' + cliente.diaCorte;
+                const editar = document.createElement('button');
+                editar.type = 'button';
+                editar.className = 'btn btn-secondary btn-sm';
+                editar.textContent = 'Editar';
+                editar.addEventListener('click', () => {
+                    prepararFormMensual(cliente);
+                    inicioContrato.focus();
+                });
+                const eliminar = document.createElement('button');
+                eliminar.type = 'button';
+                eliminar.className = 'btn btn-danger btn-sm';
+                eliminar.textContent = 'Eliminar';
+                eliminar.addEventListener('click', () => {
+                    if (!confirm('¿Eliminar el cliente mensual ' + cliente.placa + '?')) return;
+                    appState.settings.mensuales.splice(i, 1);
+                    if (mensualEnEdicion === cliente) prepararFormMensual();
+                    guardarDatos();
+                    renderizarMensualesSettings();
+                    renderizarTablaMensuales();
+                });
+                tag.append(editar, eliminar);
+                lista.appendChild(tag);
             });
         }
-
-        window.eliminarMensual = i => { appState.settings.mensuales.splice(i, 1); renderizarMensualesSettings(); renderizarTablaMensuales(); };
 
         document.getElementById('btn-save-settings-top').addEventListener('click', () => {
             appState.settings.fontSize = document.getElementById('set-font-size').value;
@@ -2096,7 +2184,6 @@
             appState.settings.tarifas.bicicleta.dia = parseInt(document.getElementById('set-precio-bici-dia').value);
             appState.settings.tarifas.bicicleta.noche = parseInt(document.getElementById('set-precio-bici-noche').value);
             appState.settings.horaInicioNoche = document.getElementById('set-hora-noche').value;
-            appState.settings.precioMensual = parseInt(document.getElementById('set-precio-mensual').value);
             appState.settings.habilitarRecarga = document.getElementById('set-habilitar-recarga').checked;
             appState.settings.precioRecarga = parseInt(document.getElementById('set-precio-recarga').value);
             appState.settings.ticketDisclaimer = document.getElementById('set-ticket-disclaimer').value;
