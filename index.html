@@ -7,7 +7,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Parqueadero">
+    <meta name="apple-mobile-web-app-title" content="TuPark">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/png" href="/icons/tupark-192.png">
+    <link rel="apple-touch-icon" href="/icons/tupark-192.png">
     <title>Gestión de Parqueadero</title>
     <style>
         :root {
@@ -2243,6 +2246,13 @@
         });
 
         init();
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(error => {
+                console.warn('No se pudo preparar TuPark para uso sin conexión.', error);
+            });
+        }
     </script>
 </body>
 </html>
